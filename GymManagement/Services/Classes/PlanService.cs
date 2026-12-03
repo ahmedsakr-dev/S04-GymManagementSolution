@@ -1,6 +1,6 @@
 ﻿using GymManagement.Repositories.Interfaces;
 using GymManagement.Services.Interfaces;
-using GymManagement.ViewModels;
+using GymManagement.ViewModels.Plans;
 
 namespace GymManagement.Services.Classes
 {

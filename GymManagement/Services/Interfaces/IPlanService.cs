@@ -1,4 +1,4 @@
-﻿using GymManagement.ViewModels;
+﻿using GymManagement.ViewModels.Plans;
 
 namespace GymManagement.Services.Interfaces
 {

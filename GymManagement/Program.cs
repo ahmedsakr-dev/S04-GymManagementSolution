@@ -24,8 +24,11 @@ namespace GymManagement
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+
 
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
             var app = builder.Build();
 

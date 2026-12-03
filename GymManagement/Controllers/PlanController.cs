@@ -1,5 +1,5 @@
 ﻿using GymManagement.Services.Interfaces;
-using GymManagement.ViewModels;
+using GymManagement.ViewModels.Plans;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagement.Controllers
