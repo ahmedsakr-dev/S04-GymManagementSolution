@@ -1,0 +1,40 @@
+﻿@{
+    string pageTitle = "Route Academy";
+    int age = 22;
+    List<int> numbers = [1, 2, 3, 4, 5];
+        
+}
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>@pageTitle</title>
+    </head>
+
+    <body>
+        <h1>
+            Welcome to route academy.
+        </h1>
+        <h2>@pageTitle</h2>
+        <p>Age: @age</p>
+        <p>@age + 1</p> <!-- 22 +1 -->
+        <p>@(age+1)</p> <!--23-->
+    @if(age >= 18)
+        {
+            <p>You are an adult</p>
+        }
+        else
+        {
+            <p>You are under 18</p>
+        }
+
+        <ul>
+            @foreach(int n in numbers)
+            {
+                <li>Number: @n</li>
+            }
+        </ul>
+        <a asp-controller="Home" asp-action="Index">Home</a>
+    </body>
+
+</html>
