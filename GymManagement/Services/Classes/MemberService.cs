@@ -25,5 +25,34 @@ namespace GymManagement.Services.Classes
             });
             return membersViewModel;
         }
+
+        public async Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int MemberId, CancellationToken ct)
+        {
+            var now = DateTime.Now;
+            var member = await _memberRepository.GetMemberWithCurrentOrUpcomingMembershipAsync(MemberId, now, ct);
+            if (member == null)
+            {
+                return null;
+            }
+            var membership = member.MemberSubscriptions.FirstOrDefault();
+            var memberDetailsViewModel = new MemberDetailsViewModel
+            {
+                Id = member.Id,
+                Name = member.Name,
+                Email = member.Email,
+                Phone = member.Phone,
+                Gender = member.Gender.ToString(),
+                DateOfBirth = member.DateOfBirth.ToString(),
+                Address = $"{member.Address.BuildingNumber} - {member.Address.street} - {member.Address.City}",
+                PlanName = membership?.Plan.Name,
+                MembershipStatus = membership is null ?
+                null :
+                membership?.StartDate <= now ? "Active" : "Upcoming",
+                MembershipStartDate = membership?.StartDate.ToShortDateString(),
+                MembershipEndDate = membership?.EndDate.ToShortDateString(),
+
+            };
+            return memberDetailsViewModel;
+        }
     }
 }
